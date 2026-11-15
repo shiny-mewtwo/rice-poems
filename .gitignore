@@ -1,0 +1,11 @@
+.DS_Store
+new-poem-pdfs/*
+node_modules/**
+dist/**
+.playwright-mcp/
+
+.claude/
+.env
+.env.*
+*.log
+.DS_Store

@@ -1,0 +1,23 @@
+{
+  "name": "rice-poems",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "npm@11.13.0",
+  "engines": {
+    "node": ">=20.17.0",
+    "npm": ">=11.10.0"
+  },
+  "scripts": {
+    "build": "node build.js",
+    "dev": "node build.js --watch",
+    "serve": "npx serve dist -p 3000",
+    "start": "npm run dev"
+  },
+  "dependencies": {
+    "marked": "^15.0.0"
+  },
+  "devDependencies": {
+    "chokidar": "^4.0.0",
+    "ws": "^8.21.0"
+  }
+}
