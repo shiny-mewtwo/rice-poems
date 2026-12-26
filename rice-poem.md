@@ -570,7 +570,7 @@ RICE?
 
 ---
 
-<img src="./sierra-2024.jpg" alt="Moomin with umbrella and cat in rice rain" style="max-width: 400px; max-height: 400px;">
+![Moomin with umbrella and cat in rice rain](./sierra-2024.jpg)
 
 When skies are heavy and hope feels dim,  
 Rice offers calm where storms have been,  
@@ -690,7 +690,8 @@ I'll take any time Sierra comes to visit y'all.
 
 Christmas Eve on the coast  
 The place I love the most  
-Celebrating 2023 With my lovely woman Tomi.  
+Celebrating 2023
+With my lovely woman Tomi.
 Enjoying the Kelley family  
 All but one  
 Telling stories, smelling  
@@ -827,7 +828,7 @@ Writing at home, 2 cats and 2 bowls of rice
 
 ---
 
-<img src="./sierra-bailey-2023.jpg" alt="Sierra and Bailey - Merry Christmas from Atlanta, GA. Rice Influences Everything" style="max-width: 400px; max-height: 400px;">
+![Sierra and Bailey - Merry Christmas from Atlanta, GA. Rice Influences Everything](./sierra-bailey-2023.jpg)
 
 — Sierra \+ Bailey *(Atlanta, GA)*
 
@@ -918,7 +919,7 @@ That should suffice
 As well as quiet evenings in Chez Muskie with my wife  
 Yes, that sounds nice.  
 
-Love, 
+Love,
 — Jay *(got the almond)*
 
 ---

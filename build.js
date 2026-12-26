@@ -14,91 +14,83 @@ renderer.heading = function({ tokens, depth }) {
 
 marked.use({ renderer });
 
-// Parse poems from markdown into structured data
-function parsePoems(markdown) {
+function plainText(tokens) {
+  return tokens.map(token => token.tokens ? plainText(token.tokens) : token.text).join('');
+}
+
+// Render and index the same signed entry, regardless of whether its first
+// paragraph is a title, illustration or verse.
+function parseArchive(markdown) {
   const poems = [];
-  const authorsSet = new Set();
-  const yearsSet = new Set();
-
-  // Split by year sections (## YEAR)
-  const yearSections = markdown.split(/^## (\d{4})$/gm);
-
-  // yearSections: ['intro...', '1997', 'poems...', '1998', 'poems...', ...]
-  for (let i = 1; i < yearSections.length; i += 2) {
-    const year = parseInt(yearSections[i], 10);
-    const content = yearSections[i + 1];
-
-    if (!content || isNaN(year)) continue;
-    yearsSet.add(year);
-
-    // Extract location if present (italics on first non-empty line)
-    let location = null;
-    const locationMatch = content.match(/^\s*\*([^*]+)\*\s*$/m);
-    if (locationMatch && !/got (the|an) almond/.test(locationMatch[1]) && !locationMatch[1].includes('apologies')) {
-      location = locationMatch[1].trim();
+  const years = [];
+  const html = [];
+  const blocks = markdown.replace(/\r\n/g, '\n').split(/^---[ \t]*$/m);
+  html.push(marked.parse(blocks.shift()));
+  let year, location, index;
+  for (const block of blocks) {
+    let entry = block.trim();
+    if (!entry) continue;
+    if (entry.startsWith('## Almond Winners')) {
+      html.push(marked.parse(entry));
+      continue;
     }
 
-    // Split into individual poems by --- dividers
-    const poemBlocks = content.split(/^---$/gm);
-    let poemIndex = 0;
-
-    for (const block of poemBlocks) {
-      const trimmed = block.trim();
-      if (!trimmed) continue;
-
-      // Skip if it's just the location line
-      if (trimmed.match(/^\*[^*]+\*$/) && !/got (the|an) almond/.test(trimmed)) continue;
-
-      // Extract author (line starting with — followed by capitalized name, at end of poem)
-      // Must start with capital letter to avoid matching "— bracing" etc.
-      // Match author line - handles names like "Marc", "Marc & Karen", and optional notes like *(got (the|an) almond)* or *(from Santa Barbara)*
-      const authorMatch = trimmed.match(/^— ([A-Z][a-z]+(?:\s*[&+]\s*[A-Z][a-z]+)?)(?:\s*\*\([^)]+\)\*)?\s*$/m);
-      if (!authorMatch) continue;
-
-      const author = authorMatch[1].trim();
-      authorsSet.add(author);
-
-      // Check for almond winner
-      const gotAlmond = /\*\(got (the|an) almond\)\*/.test(trimmed);
-
-      // Extract title if present (bold text at start)
-      let title = null;
-      const titleMatch = trimmed.match(/^\*\*([^*]+)\*\*/);
-      if (titleMatch) {
-        title = titleMatch[1].trim();
-      }
-
-      // Extract poem text (everything before the author line)
-      let text = trimmed
-        .replace(/^— [A-Za-z]+(?:\s*[&+]\s*[A-Za-z]+)?.*$/gm, '') // Remove author line
-        .replace(/^\*\*[^*]+\*\*\s*/m, '') // Remove title if present
-        .replace(/^\*[^*]+\*\s*$/gm, '') // Remove subtitle/location lines
-        .replace(/\*\(got (the|an) almond\)\*/g, '') // Remove almond marker
-        .replace(/\*\(got the coffee bean\)\*/g, '') // Remove coffee bean marker
-        .trim();
-
-      // Clean up line breaks (markdown uses two spaces for line breaks)
-      text = text.replace(/  \n/g, '\n').replace(/\n{3,}/g, '\n\n');
-
-      if (text) {
-        poemIndex++;
-        poems.push({
-          id: `${year}-${poemIndex}`,
-          year,
-          location,
-          author,
-          title,
-          text,
-          gotAlmond
-        });
-      }
+    let heading = '';
+    const header = entry.match(/^## (\d{4})[ \t]*\n(?:\*([^*\n]+)\*[ \t]*\n)?/);
+    if (header) {
+      year = Number(header[1]);
+      years.push(year);
+      index = 0;
+      location = header[2] || null;
+      const note = location ? ' <span class="year-location">' + marked.parseInline(location) + '</span>' : '';
+      heading = `<h2 id="${year}">${year}${note}</h2>\n`;
+      entry = entry.slice(header[0].length).trim();
     }
+
+    const id = `${year}-${++index}`;
+    const lines = entry.split('\n');
+    const signature = lines.pop();
+    const byline = plainText(marked.Lexer.lexInline(signature)).match(/^— (.+?)(?: \(([^)]+)\))?$/);
+    if (!year || !byline) throw new Error(`Missing year or signature for poem ${id}`);
+    const [, author, annotation = ''] = byline;
+    const gotAlmond = /^got (?:the|an) almond\b/i.test(annotation);
+
+    let title = null;
+    let image;
+    const verse = [];
+    const paragraphs = lines.join('\n').trim().split(/\n(?:[ \t]*\n)+/);
+    const body = paragraphs.map((paragraph, i) => {
+      // Only the opening paragraph can be a title or a note. Italicized
+      // lines within a stanza are part of the verse.
+      const rows = paragraph.split('\n').map(line => marked.Lexer.lexInline(line.trim()));
+      const intro = i === 0 && rows.every(tokens =>
+        tokens.length === 1 && ['strong', 'em'].includes(tokens[0].type));
+      const stanza = [];
+      const rendered = rows.map(tokens => {
+        const first = tokens[0];
+        if (tokens.length === 1 && first.type === 'image') {
+          image = { src: first.href, alt: first.text };
+          return marked.Parser.parseInline(tokens);
+        }
+        if (intro && first.type === 'strong') title = plainText(tokens);
+        if (!intro) stanza.push(plainText(tokens));
+        return `<span class="line">${marked.Parser.parseInline(tokens)}</span>`;
+      });
+      if (stanza.length) verse.push(stanza.join('\n'));
+      return `<p>${rendered.join('\n')}</p>`;
+    });
+    const text = verse.join('\n\n');
+    if (!text && !image) throw new Error(`Empty poem ${id}`);
+    poems.push({ id, year, location, author, title, text, image, gotAlmond });
+    html.push(heading + `<span id="poem-${id}" class="poem-anchor"></span>\n` +
+      body.join('\n') + `\n<p>${marked.parseInline(signature)}</p>`);
   }
 
-  const authors = Array.from(authorsSet).sort();
-  const years = Array.from(yearsSet).sort((a, b) => a - b);
-
-  return { poems, authors, years };
+  const authors = [...new Set(poems.map(p => p.author))].sort();
+  return {
+    html: html.join('\n<hr>\n'),
+    data: { poems, authors, years: years.sort((a, b) => a - b) }
+  };
 }
 
 const distDir = path.join(__dirname, 'dist');
@@ -143,7 +135,7 @@ function computeStats(poemsData) {
   const avgPoemsPerYear = (totalPoems / totalYears).toFixed(1);
 
   // Longest and shortest poems
-  const sortedByLength = [...poemsWithWordCount].sort((a, b) => b.wordCount - a.wordCount);
+  const sortedByLength = poemsWithWordCount.filter(p => p.text).sort((a, b) => b.wordCount - a.wordCount);
   const longestPoem = sortedByLength[0];
   const shortestPoem = sortedByLength[sortedByLength.length - 1];
 
@@ -1033,6 +1025,13 @@ function generateStatsPage(stats, watchMode) {
       line-height: 1.8;
     }
 
+    .modal-poem img {
+      display: block;
+      max-width: 100%;
+      max-height: 400px;
+      margin: 0 auto 1rem;
+    }
+
     /* Quiz */
     .quiz-container {
       display: none;
@@ -1402,8 +1401,9 @@ function generateStatsPage(stats, watchMode) {
   <script>
     (function() {
       // Stats data - pre-computed at build time, safe to embed
-      const stats = ${JSON.stringify({ poems, authors: authors.leaderboard, years })};
+      const stats = ${JSON.stringify({ poems, authors: authors.leaderboard, years }).replaceAll('<', '\\u003c')};
       const poems = stats.poems;
+      const quizPoems = poems.filter(poem => poem.text);
       const authorData = stats.authors;
 
       // Random Poem - uses textContent for safe DOM updates
@@ -1420,6 +1420,12 @@ function generateStatsPage(stats, watchMode) {
         modalTitle.style.display = poem.title ? 'block' : 'none';
         modalMeta.textContent = poem.author + ' (' + poem.year + ')' + (poem.gotAlmond ? ' · got the almond' : '');
         modalPoem.textContent = poem.text;
+        if (poem.image) {
+          const image = document.createElement('img');
+          image.src = new URL(poem.image.src, window.location.origin + '/').href;
+          image.alt = poem.image.alt;
+          modalPoem.prepend(image);
+        }
         modal.classList.add('visible');
       }
 
@@ -1522,7 +1528,7 @@ function generateStatsPage(stats, watchMode) {
         quizFeedback.classList.remove('visible');
         quizResult.classList.remove('correct', 'incorrect');
 
-        currentQuizPoem = poems[Math.floor(Math.random() * poems.length)];
+        currentQuizPoem = quizPoems[Math.floor(Math.random() * quizPoems.length)];
         var lines = currentQuizPoem.text.split('\\n');
         var snippet = lines.slice(0, 4).join('\\n');
         quizPoem.textContent = snippet + (lines.length > 4 ? '\\n...' : '');
@@ -1605,56 +1611,19 @@ function build() {
   const markdown = fs.readFileSync(path.join(srcDir, 'rice-poem.md'), 'utf-8');
 
   // Parse poems and generate JSON for search
-  const poemsData = parsePoems(markdown);
+  const { html: archive, data: poemsData } = parseArchive(markdown);
   fs.writeFileSync(
     path.join(distDir, 'poems.json'),
     JSON.stringify(poemsData, null, 2)
   );
   const buildTime = Date.now();
   // Add cache-busting query param to image src attributes
-  let htmlContent = marked.parse(markdown).replace(
+  const htmlContent = archive.replace(
     /(<img[^>]+src=["'])([^"']+)(["'])/g,
     `$1$2?v=${buildTime}$3`
   );
 
-  // Wrap poem lines in spans for hanging indent on wrapped text
-  // Matches <p> content containing <br>, wraps each line in <span class="line">
-  htmlContent = htmlContent.replace(/<p>([^<]*(?:<br>\n?[^<]*)+)<\/p>/g, (match, content) => {
-    const lines = content.split(/<br>\n?/);
-    const wrapped = lines
-      .map(line => line.trim())
-      .filter(line => line.length > 0)
-      .map(line => `<span class="line">${line}</span>`)
-      .join('\n');
-    return `<p>${wrapped}</p>`;
-  });
-
-  // Add poem IDs for direct linking from search results
-  // Split by year sections and add anchors for each poem
-  const yearSectionRegex = /<h2 id="(\d{4})">\d{4}<\/h2>([\s\S]*?)(?=<h2 id="\d{4}"|$)/g;
-  htmlContent = htmlContent.replace(yearSectionRegex, (_, year, content) => {
-    let poemIndex = 1;
-    // Add anchor for first poem right after h2 (and any location em tag)
-    let processed = content.replace(/^(\s*(?:<p><em>[^<]+<\/em><\/p>\s*)?)/,
-      `$1<span id="poem-${year}-${poemIndex}" class="poem-anchor"></span>`);
-    // Add anchors after each hr that is followed by poem content (not end of section)
-    // Only match hrs followed by <p> (poem content), not trailing hrs
-    processed = processed.replace(/<hr>(\s*<p>)/g, (_, pTag) => {
-      poemIndex++;
-      return `<hr><span id="poem-${year}-${poemIndex}" class="poem-anchor"></span>${pTag}`;
-    });
-    return `<h2 id="${year}">${year}</h2>${processed}`;
-  });
-
-  // Move location notes into the year heading so they appear on the same line
-  htmlContent = htmlContent.replace(
-    /<h2 id="(\d{4})">(\d{4})<\/h2>\s*<p><em>([^<]+)<\/em><\/p>/g,
-    '<h2 id="$1">$2 <span class="year-location">$3</span></h2>'
-  );
-
-  // Extract years from markdown (4-digit numbers that are h2 headings)
-  const yearMatches = markdown.match(/^## (\d{4})$/gm) || [];
-  const years = yearMatches.map(m => m.replace('## ', ''));
+  const years = [...poemsData.years].reverse();
 
   // Generate sidebar HTML
   const sidebarLinks = years.map(year =>
@@ -1672,7 +1641,7 @@ function build() {
 
   // Generate search filter options
   const authorOptions = poemsData.authors.map(a => `<option value="${a}">${a}</option>`).join('\n              ');
-  const yearOptions = [...poemsData.years].reverse().map(y => `<option value="${y}">${y}</option>`).join('\n              ');
+  const yearOptions = years.map(y => `<option value="${y}">${y}</option>`).join('\n              ');
 
   const searchHtml = `
       <div class="search-container">
@@ -1834,6 +1803,7 @@ function build() {
     }
 
     .year-location {
+      margin-left: 0.75rem;
       font-size: 1rem;
       font-style: italic;
       color: #888;
@@ -1890,7 +1860,8 @@ function build() {
     }
 
     img {
-      max-width: 100%;
+      max-width: min(100%, 400px);
+      max-height: 400px;
       height: auto;
       display: block;
       margin: 1.5rem auto;
@@ -2040,10 +2011,6 @@ function build() {
 
       .year-location {
         font-size: 0.85rem;
-      }
-
-      img {
-        max-width: 350px;
       }
     }
 
@@ -2569,7 +2536,7 @@ function build() {
         if (query) {
           const lowerQuery = query.toLowerCase();
           results = poems.filter(p => {
-            const searchable = (p.text + ' ' + p.author + ' ' + (p.title || '')).toLowerCase();
+            const searchable = [p.text, p.image?.alt, p.author, p.title].filter(Boolean).join(' ').toLowerCase();
             return searchable.includes(lowerQuery);
           });
         }
@@ -2665,7 +2632,10 @@ function build() {
         snippetDiv.className = 'search-result-snippet';
 
         // Create snippet with safe highlighting (preserve newlines)
-        let text = poem.text;
+        const description = poem.image?.alt || '';
+        const showDescription = !poem.text || (query && !poem.text.toLowerCase().includes(query.toLowerCase())
+          && description.toLowerCase().includes(query.toLowerCase()));
+        const text = showDescription ? description : poem.text;
         let snippetStart = 0;
         let snippetEnd = Math.min(150, text.length);
         let matchStart = -1;
@@ -2815,7 +2785,7 @@ function build() {
       });
 
       // Search button click
-      searchBtn.addEventListener('click', performSearch);
+      searchBtn.addEventListener('click', () => performSearch());
 
       clearBtn.addEventListener('click', clearSearch);
 
