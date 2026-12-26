@@ -2,6 +2,7 @@
 
 ## Table of Contents
 
+- [2026](#2026)
 - [2025](#2025)
 - [2024](#2024)
 - [2023](#2023)
@@ -29,6 +30,248 @@
 - [1998](#1998)
 - [1997](#1997)
 - [Almond Winners](#almond-winners)
+
+---
+
+## 2026
+*Christmas at Creston, California*
+
+A year of pain and a year of hope  
+ICE invaded our state but Minnesota said NOPE  
+Freja's tantrums get bigger but so does her love  
+And Muskie is patient with her hugs (more of a shove)  
+Freja is walking and running and wants to explore  
+A great adventure buddy, from Texas to Maine to Minnesota's north shore  
+The US government continues to be cruel and depraved  
+But then in November came that enormous blue wave  
+In September came nausea and I didn't know why  
+What a joy to find out a baby boy was inside  
+Our pocketbooks and yard have a big hole in them now  
+But we're excited to see our little house and family grow  
+My husband continues to be one of the greatest humans to ever exist  
+Being by his side is a continual gift  
+The bad and the good, the dark and the light  
+You see the news and want to cry, but then look to those who still fight.  
+The kind and the kids and the forces for good  
+And those who will offer a bowl of rice to anyone in the neighborhood  
+
+— Maja
+
+---
+
+The family gathered around,  
+the long table tonight,  
+The stories and the laughter,  
+Assures us all is right.  
+It is a wonder that,  
+These generations in common,  
+Traveled so far just to,  
+Search through rice for  
+an almond.  
+
+— Marc
+
+---
+
+Freja is here  
+all is right  
+Couldn't be better  
+What a night.  
+
+The almond there  
+amongst the rice  
+If I get it tonight  
+what's your advice  
+
+— Paul
+
+---
+
+Chilly day at Chandler Ranch  
+With my family's Kelley Branch  
+
+Set among Oaks  
+Hard working folks  
+
+Left some trace  
+At this place  
+
+But droughts destroyed many dreams  
+And water left the streams  
+The rich got land at a low price  
+The poor sold all they had to buy some rice  
+
+— Charlie *(got the almond)*
+
+---
+
+Chicken with wild rice  
+Hot Dish in Fargo,  
+Wild rice mosaics at the  
+Minneapolis Institute  
+of Art,  
+And paella in Denver  
+
+Our road trip provided  
+inspiration for a  
+Christmas Eve poem!  
+
+— Karen
+
+---
+
+Swedish Christmas Eve —  
+Traditions, family, rice;  
+Luck hides in the bowl  
+
+— Michael
+
+---
+
+It's been 12 months (or more) - again we're gathered under one roof  
+It's rice pudding time, the moment of truth.  
+One serving, one almond, maybe help from an elf  
+This year, our odds look to be 1 in 12.  
+We came from all over, our traditions in tow  
+So grateful that Maja, Jay & Freja just escaped the snow.  
+We reflect on the year, our travels of spring, summer & fall  
+(You saw our Christmas card - I won't list them all)  
+But here's a new fact into the mix  
+My trips to Minnesota this year numbered six.  
+It's different each visit - they've seasons, you know.  
+And spending time with Freja - who could say no?  
+We love our St Paul condo - please come & stay.  
+It's cozy and perfect, Maja & Anna made it that way.  
+We love learning our hood, and seeing Maja & Jay  
+& Freja & Muskie & somebody new come May!  
+
+— Jana
+
+---
+
+A year of EDM concerts and city lights  
+dancing through Portola nights  
+World Cup parties, cheering loud  
+friends packed in a happy crowd  
+
+Michael, Sierra, and Oregon too  
+Vancouver with a friendly crew  
+New York girls trip, crisp fall air  
+red and gold leaves everywhere  
+
+but Banff is where my heart stood still  
+Tent Ridge hike, a steep and dizzying thrill  
+sunrise at Moraine Lake, the water teal  
+a morning almost too lovely to be real  
+
+rice on the cooker while we unbox  
+Pokémon cards in stacks like blocks  
+Claude and AI at work each day  
+changing the world along the way  
+
+Now back in Paso, where two years ago  
+I first joined this family I've now come to know  
+Freja and Tilly, once so small  
+now fill up the room most of all  
+
+— Alex
+
+---
+
+This year brought plenty of adventures,  
+and work sure kept me up.  
+From helping launch Atlanta City FC  
+to cheering at the World Cup.  
+Concerts, travels, side hustles and  
+new projects along the way,  
+and Nara's orange kitten chaos  
+finds trouble every day.  
+
+Now I'm heading into 2027, turning  
+30 and ready for more -  
+A job search and two cats to adore,  
+but not for my back and knees to be sore.  
+Finding time for self care, a good book,  
+and maybe a wine pour.  
+And a year full of good things worth  
+raising a glass for.  
+
+Hoping the new year is kind and doesn't  
+throw in too much spice,  
+Praying that Nara doesn't eat the  
+emergency stash of rice!  
+
+— Sierra
+
+---
+
+In June I stopped setting my alarm,  
+rushing to work in my uniform  
+Now I start my days with coffee and crackers  
+Skip the morning news to avoid the whackos  
+Got a new car after much deliberation  
+Even asked ChatGPT for help with negotiations.  
+Now I enjoy drives by fields of sunflowers and rice  
+Always looking for birds catching mice  
+2026 was a good time to call it quits  
+40 years in, got my Medicare bits  
+FIFA 26 was on the horizon  
+Someone got his stupid peace prize on  
+Off to Atlanta, Michael and I flew  
+England playing was all that we knew  
+Declan Rice didn't get the points his way  
+But Kane came through to save the day  
+
+— Tomi
+
+---
+
+We arose at four  
+To get out the door  
+To get on the plane  
+Engines spun by flame  
+We beat the snow  
+How? I dono  
+We land in SLO  
+Stretched like a bow  
+Hop in the car  
+A short drive, not far  
+To get to the ranch  
+Roads twist like a branch  
+We arrive at the manor  
+To say hi and banter  
+With Jana + Paul  
+We explore the hall  
+Others arrive, too  
+Marc, Tomi, all of you  
+Kelley Christmas is here  
+Fish + rice, washed with beer  
+The hour gets late  
+Toddler eyes not straight  
+Off to bed  
+No more words were said  
+To arise in the morn  
+Roosters squawk like a horn  
+Flat cakes and joe  
+a walk through the meadow  
+A feast for St. Nick  
+It's quite the trick  
+And now we're here  
+Marzipan pig is a seer  
+Who brings good luck  
+Helps avoid the muck  
+Get ready to hunt  
+For that little runt  
+Take a big portion  
+Up the chance of fortune  
+Soon we shall eat  
+Look for the treat  
+But if it's not there  
+Do not despair  
+Because being together this eve  
+is the prize!  
+
+— Jay
 
 ---
 
@@ -4399,3 +4642,4 @@ And then Brice said she wanted her bed back.
 | 2023 | Charlie |
 | 2024 | Michael |
 | 2025 | Karen |
+| 2026 | Charlie |
