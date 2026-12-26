@@ -2,6 +2,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const { marked } = require('marked');
+const { decodeHTMLStrict } = require('entities');
 const { parseArchive } = require('./build');
 
 const { poems, authors } = require('./dist/poems.json');
@@ -28,26 +29,40 @@ test('verse dashes, names and quoted descriptions survive Markdown rendering', (
 
 ## 1996
 
-![Card reading "Nice & Rice"](./card.jpg)
+![Card reading "Nice & Rice" &amp; &quot;More&quot;](./card.jpg)
 
 — Bracing for winter.
 One more line.
 
-— Élodie O'Brien`;
+— Élodie O'Brien &amp; Ana`;
   const { html, data } = parseArchive(fixture);
-  assert.deepEqual(signedEntries(fixture), ["— Élodie O'Brien"]);
-  assert.equal(data.poems[0].author, "Élodie O'Brien");
+  assert.deepEqual(signedEntries(fixture), ["— Élodie O'Brien &amp; Ana"]);
+  assert.equal(data.poems[0].author, "Élodie O'Brien & Ana");
   assert.match(data.poems[0].text, /^— Bracing/);
-  assert.equal(data.poems[0].image.alt, 'Card reading "Nice & Rice"');
-  assert.ok(html.includes('alt="Card reading &quot;Nice &amp; Rice&quot;"'));
+  assert.equal(data.poems[0].image.alt, 'Card reading "Nice & Rice" & "More"');
+  assert.ok(html.includes('alt="Card reading &quot;Nice &amp; Rice&quot; &amp; &quot;More&quot;"'));
   assert.ok(html.includes('— Élodie O&#39;Brien'));
   assert.throws(() => parseArchive(fixture.split("— Élodie")[0]), /Missing year or signature/);
+});
+
+test('historical entries stay separate even if a divider disappears', () => {
+  // Independent of the parser and the number of dividers in the Markdown.
+  const counts = {
+    1997: 13, 1998: 9, 1999: 11, 2000: 11,
+    2004: 13, 2005: 10, 2006: 14, 2007: 6, 2008: 11, 2009: 13,
+    2010: 11, 2011: 10, 2012: 11, 2013: 11, 2014: 10, 2015: 10,
+    2016: 13, 2017: 12, 2018: 16, 2019: 10, 2020: 6, 2021: 12,
+    2022: 9, 2023: 10, 2024: 13, 2025: 9, 2026: 11
+  };
+  for (const [year, count] of Object.entries(counts)) {
+    assert.equal(poems.filter(p => p.year === Number(year)).length, count, year);
+  }
 });
 
 test('every signed entry has one matching search result and destination', () => {
   const signatures = signedEntries(source);
   assert.deepEqual(poems.map(p => p.author), signatures.map(line =>
-    line.slice(2).replace(/ \*\(.*\)\*$/, '').replaceAll('\\+', '+')));
+    decodeHTMLStrict(line.slice(2).replace(/ \*\(.*\)\*$/, '').replaceAll('\\+', '+'))));
   const anchors = [...html.matchAll(/id="poem-([^"]+)"/g)].map(m => m[1]);
   assert.deepEqual(anchors, poems.map(p => p.id));
   assert.equal(new Set(anchors).size, anchors.length);

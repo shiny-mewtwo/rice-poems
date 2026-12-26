@@ -2,6 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const http = require('http');
 const { marked } = require('marked');
+const { decodeHTMLStrict } = require('entities');
 
 // Custom renderer to add IDs to headings for anchor links
 const renderer = new marked.Renderer();
@@ -28,7 +29,12 @@ renderer.image = function(token) {
 marked.use({ renderer });
 
 function plainText(tokens) {
-  return tokens.map(token => token.tokens ? plainText(token.tokens) : token.text).join('');
+  return tokens.map(token => {
+    if (token.tokens) return plainText(token.tokens);
+    // Only normal Markdown text resolves character references. Code and
+    // backslash escapes already represent literal text.
+    return token.type === 'text' ? decodeHTMLStrict(token.text) : token.text;
+  }).join('');
 }
 
 // Render and index the same signed entry, regardless of whether its first
@@ -2923,11 +2929,6 @@ if (require.main === module && watchMode) {
     });
   });
 
-  server.listen(PORT, () => {
-    console.log(`\nDev server running at http://localhost:${PORT}`);
-    console.log('Watching for changes...\n');
-  });
-
   // Watch for changes
   const watcher = chokidar.watch([
     path.join(srcDir, 'rice-poem.md'),
@@ -2940,10 +2941,19 @@ if (require.main === module && watchMode) {
     ignoreInitial: true,
   });
 
+  let started = false;
   function rebuild() {
     try {
       build();
-      notifyClients();
+      if (started) {
+        notifyClients();
+        return;
+      }
+      started = true;
+      server.listen(PORT, () => {
+        console.log(`\nDev server running at http://localhost:${PORT}`);
+        console.log('Watching for changes...\n');
+      });
     } catch (error) {
       // A save can reach the watcher before the author finishes the entry.
       console.error('Could not rebuild Rice Poems:', error.message);
