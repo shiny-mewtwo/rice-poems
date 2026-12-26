@@ -1,6 +1,8 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const { marked } = require('marked');
+const { parseArchive } = require('./build');
 
 const { poems, authors } = require('./dist/poems.json');
 const stats = require('./dist/stats.json');
@@ -13,16 +15,45 @@ function poem(year, author) {
   return entry;
 }
 
+function signedEntries(markdown) {
+  return markdown.split(/^---[ \t]*$/m).slice(1)
+    .map(block => block.trim().split('\n').at(-1))
+    .filter(line => line.startsWith('— '));
+}
+
+test('verse dashes, names and quoted descriptions survive Markdown rendering', () => {
+  const fixture = `# Poems
+
+---
+
+## 1996
+
+![Card reading "Nice & Rice"](./card.jpg)
+
+— Bracing for winter.
+One more line.
+
+— Élodie O'Brien`;
+  const { html, data } = parseArchive(fixture);
+  assert.deepEqual(signedEntries(fixture), ["— Élodie O'Brien"]);
+  assert.equal(data.poems[0].author, "Élodie O'Brien");
+  assert.match(data.poems[0].text, /^— Bracing/);
+  assert.equal(data.poems[0].image.alt, 'Card reading "Nice & Rice"');
+  assert.ok(html.includes('alt="Card reading &quot;Nice &amp; Rice&quot;"'));
+  assert.ok(html.includes('— Élodie O&#39;Brien'));
+  assert.throws(() => parseArchive(fixture.split("— Élodie")[0]), /Missing year or signature/);
+});
+
 test('every signed entry has one matching search result and destination', () => {
-  const signatures = [...source.matchAll(/^— ([A-Z].*?)(?: \*\(.*\)\*)? *$/gm)]
-    .map(m => m[1].replaceAll('\\+', '+'));
-  assert.deepEqual(poems.map(p => p.author), signatures);
+  const signatures = signedEntries(source);
+  assert.deepEqual(poems.map(p => p.author), signatures.map(line =>
+    line.slice(2).replace(/ \*\(.*\)\*$/, '').replaceAll('\\+', '+')));
   const anchors = [...html.matchAll(/id="poem-([^"]+)"/g)].map(m => m[1]);
   assert.deepEqual(anchors, poems.map(p => p.id));
   assert.equal(new Set(anchors).size, anchors.length);
-  for (const entry of poems) {
+  for (const [i, entry] of poems.entries()) {
     const section = html.split(`id="poem-${entry.id}"`)[1].split('<hr>')[0];
-    assert.ok(section.includes('— ' + entry.author.replaceAll('&', '&amp;')), entry.id);
+    assert.ok(section.includes('<p>' + marked.parseInline(signatures[i]) + '</p>'), entry.id);
     if (entry.image) {
       assert.ok(section.includes(entry.image.src), entry.id);
       assert.ok(fs.existsSync('dist/' + entry.image.src));

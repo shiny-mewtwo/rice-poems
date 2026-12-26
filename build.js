@@ -12,6 +12,19 @@ renderer.heading = function({ tokens, depth }) {
   return `<h${depth} id="${slug}">${text}</h${depth}>\n`;
 };
 
+function escapeHtml(value) {
+  return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;').replaceAll("'", '&#39;');
+}
+
+// Marked 15 inserts the alt text verbatim. Escape the plain description once
+// and let its renderer handle the URL and optional title.
+renderer.image = function(token) {
+  return marked.Renderer.prototype.image.call(this, {
+    ...token, tokens: undefined, text: escapeHtml(plainText(token.tokens))
+  });
+};
+
 marked.use({ renderer });
 
 function plainText(tokens) {
@@ -69,7 +82,7 @@ function parseArchive(markdown) {
       const rendered = rows.map(tokens => {
         const first = tokens[0];
         if (tokens.length === 1 && first.type === 'image') {
-          image = { src: first.href, alt: first.text };
+          image = { src: first.href, alt: plainText(first.tokens) };
           return marked.Parser.parseInline(tokens);
         }
         if (intro && first.type === 'strong') title = plainText(tokens);
@@ -403,8 +416,8 @@ function generateStatsPage(stats, watchMode) {
     const barWidth = (a.poemCount / maxPoemCount) * 400;
     const y = i * 28 + 10;
     return `
-      <g class="leader-row" data-author="${a.author}">
-        <text x="95" y="${y + 18}" class="leader-name">${a.author}</text>
+      <g class="leader-row" data-author="${escapeHtml(a.author)}">
+        <text x="95" y="${y + 18}" class="leader-name">${escapeHtml(a.author)}</text>
         <rect x="100" y="${y + 5}" width="${barWidth}" height="20" class="leader-bar"/>
         <text x="${105 + barWidth}" y="${y + 18}" class="leader-count">${a.poemCount}</text>
       </g>`;
@@ -429,12 +442,12 @@ function generateStatsPage(stats, watchMode) {
       const active = authorYears.has(year);
       return `<rect x="${x}" y="${y}" width="${heatmapCellSize}" height="${heatmapCellSize}"
         class="heatmap-cell ${active ? 'active' : ''}"
-        data-author="${author.author}" data-year="${year}"/>`;
+        data-author="${escapeHtml(author.author)}" data-year="${year}"/>`;
     }).join('');
 
     return `
       <g class="heatmap-row">
-        <text x="115" y="${38 + rowIdx * (heatmapCellSize + 4)}" class="heatmap-name">${author.author}</text>
+        <text x="115" y="${38 + rowIdx * (heatmapCellSize + 4)}" class="heatmap-name">${escapeHtml(author.author)}</text>
         ${cells}
       </g>`;
   }).join('');
@@ -476,7 +489,7 @@ function generateStatsPage(stats, watchMode) {
     return `
       <tr>
         <td class="rank">${i + 1}</td>
-        <td class="author-cell">${a.author}</td>
+        <td class="author-cell">${escapeHtml(a.author)}</td>
         <td class="wins"><span class="almond-icons">${almondIcons}</span></td>
         <td class="rate">${a.winRate}%</td>
       </tr>`;
@@ -493,7 +506,7 @@ function generateStatsPage(stats, watchMode) {
 
   // Author options for dropdowns
   const authorOptions = authors.leaderboard
-    .map(a => `<option value="${a.author}">${a.author}</option>`)
+    .map(a => `<option value="${escapeHtml(a.author)}">${escapeHtml(a.author)}</option>`)
     .join('');
 
   const liveReloadScript = watchMode ? `
@@ -1301,7 +1314,7 @@ function generateStatsPage(stats, watchMode) {
         <div class="extreme-card">
           <h4>Most Poems Without Winning</h4>
           <div class="extreme-value">${almonds.droughts.longest.poems} poems</div>
-          <div class="extreme-meta">${almonds.droughts.longest.author} (${almonds.droughts.longest.firstYear} - ${almonds.droughts.longest.lastYear})</div>
+          <div class="extreme-meta">${escapeHtml(almonds.droughts.longest.author)} (${almonds.droughts.longest.firstYear} - ${almonds.droughts.longest.lastYear})</div>
         </div>
       </div>` : ''}
     </section>
@@ -1589,11 +1602,6 @@ function generateStatsPage(stats, watchMode) {
 </html>`;
 }
 
-// Create dist directory
-if (!fs.existsSync(distDir)) {
-  fs.mkdirSync(distDir, { recursive: true });
-}
-
 // Live reload script injected in dev mode
 const liveReloadScript = `
 <script>
@@ -1606,6 +1614,7 @@ const liveReloadScript = `
 
 function build() {
   const start = Date.now();
+  fs.mkdirSync(distDir, { recursive: true });
 
   // Read and convert markdown
   const markdown = fs.readFileSync(path.join(srcDir, 'rice-poem.md'), 'utf-8');
@@ -1640,7 +1649,7 @@ function build() {
     </nav>`;
 
   // Generate search filter options
-  const authorOptions = poemsData.authors.map(a => `<option value="${a}">${a}</option>`).join('\n              ');
+  const authorOptions = poemsData.authors.map(a => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join('\n              ');
   const yearOptions = years.map(y => `<option value="${y}">${y}</option>`).join('\n              ');
 
   const searchHtml = `
@@ -2851,10 +2860,11 @@ function build() {
   console.log(`Build complete in ${Date.now() - start}ms`);
 }
 
-// Initial build
-build();
+module.exports = { parseArchive };
 
-if (watchMode) {
+if (require.main === module && !watchMode) build();
+
+if (require.main === module && watchMode) {
   const chokidar = require('chokidar');
   const WebSocket = require('ws');
 
@@ -2895,7 +2905,7 @@ if (watchMode) {
     let filePath;
     if (urlPath === '/') {
       filePath = path.join(distDir, 'index.html');
-    } else if (urlPath === '/stats') {
+    } else if (urlPath === '/stats' || urlPath === '/stats/') {
       filePath = path.join(distDir, 'stats.html');
     } else {
       filePath = path.join(distDir, urlPath);
@@ -2930,15 +2940,17 @@ if (watchMode) {
     ignoreInitial: true,
   });
 
-  watcher.on('change', (filePath) => {
-    console.log(`Changed: ${path.basename(filePath)}`);
-    build();
-    notifyClients();
-  });
+  function rebuild() {
+    try {
+      build();
+      notifyClients();
+    } catch (error) {
+      // A save can reach the watcher before the author finishes the entry.
+      console.error('Could not rebuild Rice Poems:', error.message);
+    }
+  }
 
-  watcher.on('add', (filePath) => {
-    console.log(`Added: ${path.basename(filePath)}`);
-    build();
-    notifyClients();
-  });
+  watcher.on('ready', rebuild);
+  watcher.on('change', rebuild);
+  watcher.on('add', rebuild);
 }
