@@ -570,7 +570,7 @@ RICE?
 
 ---
 
-<img src="./sierra-2024.jpg" alt="Moomin with umbrella and cat in rice rain" style="max-width: 400px; max-height: 400px;">
+![Moomin with umbrella and cat in rice rain](./sierra-2024.jpg)
 
 When skies are heavy and hope feels dim,  
 Rice offers calm where storms have been,  
@@ -690,7 +690,8 @@ I'll take any time Sierra comes to visit y'all.
 
 Christmas Eve on the coast  
 The place I love the most  
-Celebrating 2023 With my lovely woman Tomi.  
+Celebrating 2023
+With my lovely woman Tomi.
 Enjoying the Kelley family  
 All but one  
 Telling stories, smelling  
@@ -739,7 +740,7 @@ Avocets, Oyster Catchers and
 Dunlins.  
 
 2023, sharing birding with  
-friends: Nutall's Woodpecker  
+friends: Nuttall's Woodpecker  
 for Jean, Red-Breasted Nuthatch  
 for Carissa, and Oak Titmouse  
 for Nancy;  
@@ -827,7 +828,7 @@ Writing at home, 2 cats and 2 bowls of rice
 
 ---
 
-<img src="./sierra-bailey-2023.jpg" alt="Sierra and Bailey - Merry Christmas from Atlanta, GA. Rice Influences Everything" style="max-width: 400px; max-height: 400px;">
+![Sierra and Bailey - Merry Christmas from Atlanta, GA. Rice Influences Everything](./sierra-bailey-2023.jpg)
 
 — Sierra \+ Bailey *(Atlanta, GA)*
 
@@ -918,7 +919,7 @@ That should suffice
 As well as quiet evenings in Chez Muskie with my wife  
 Yes, that sounds nice.  
 
-Love, 
+Love,
 — Jay *(got the almond)*
 
 ---
@@ -1687,7 +1688,7 @@ And when she left she was sorely missed
 Now we're out in the Golden State  
 Reflecting on the year two-thousand & eight-teen  
 
-And while the world sometimes feels like its totally in shambles  
+And while the world sometimes feels like it's totally in shambles  
 I'm happy to be sharing rice pudding with Kelleys, Archers, Halls, Sparres, Passantinos, Pratts, Yannettas, and Gambles  
 
 — Maja
@@ -2087,7 +2088,7 @@ She made me mulligatawny
 With rice and potatoes — it was so nommy.  
 I don't think I'll talk about the rest of the year  
 Because a lot of things happened that caused so many tears.  
-But lets raise a glass, to a hopeful 2017  
+But let's raise a glass, to a hopeful 2017  
 If we fight hate and spread love, it will be supreme.  
 
 — Maja
@@ -2422,7 +2423,7 @@ Then, like the Vikings of yore
 We went knocking on Scotland's door.  
 But we didn't plunder or pillage  
 Rather we ate our way from village to village  
-Shortbread, haggis, callen skink  
+Shortbread, haggis, Cullen skink  
 There's more to Scots cuisine than one might think  
 Also two thousand fourteen is an even year  
 This meant we had the local Giants to cheer.  
@@ -2503,7 +2504,7 @@ That nice pudding almond might come to me, at least I can hope.
 
 ---
 
-*Based on the cremation of Sam Mcgee*
+*Based on The Cremation of Sam McGee*
 
 Strange things happen in a Kelley home  
 By the chefs who toil \+ toil  
@@ -2512,7 +2513,7 @@ Waiting for potatoes \+ milk to boil
 
 White Christmas at night, stay awake if you might  
 Then most linger around to see  
-A star thats enlarged, Mary \+ Joseph do charge  
+A star that's enlarged, Mary \+ Joseph do charge  
 To have their wee baby  
 
 Now many are traditions from sverige  
@@ -2623,7 +2624,7 @@ Then came the thought tugged at my sleeve
 'Call Jana with Merry bright Xmas wishes'  
 And put on hold the dinner dishes  
 But next I blanch'd kwite almond-white  
-When it stuck me that she'd ask me to write  
+When it struck me that she'd ask me to write  
 A new rice poem this Xmas Eve  
 Whence I, rice - rhyme bereft, did grieve  
 Me thought then once, methought then twice  
@@ -2702,10 +2703,10 @@ We had to 'play it again Sam' we found
 
 Obama turned out to be the man  
 Like any other only more so  
-Patraeus \+ Armstrong shocked, shocked their fans  
+Petraeus \+ Armstrong shocked, shocked their fans  
 By being total bozos  
 
-And now its Christmas Eve  
+And now it's Christmas Eve  
 All the usual suspects are here I believe  
 And while the problems of 3 (or 12) people don't amount to a hill of beans on this crazy Earth  
 Let’s put a hill of Rice pudding on our plates, and be thankful for holiday mirth  
@@ -2806,7 +2807,7 @@ States apart from those who are dear
 
 For dinner we might be eating rice  
 We call, we Skype once or twice  
-Its not quite like the past  
+It's not quite like the past  
 But the future is vast  
 And we won't be pulled apart for any price.  
 
@@ -2928,7 +2929,7 @@ A bowl of chili, chowder or soup.
 We willingly make substitutes.  
 Instead of noodles we'll offer rice,  
 With a smile, sweet and nice.  
-Of course its brown, come shine or rain,  
+Of course it's brown, come shine or rain,  
 We make it easy to go whole grain.  
 
 — Marc *(Oakland)*
@@ -3518,7 +3519,7 @@ Though there have been many trials and tests
 I know that 10 degrees is cold to run through  
 And that ice is slippery, no matter how much traction is on your shoes  
 I learned that politicians want my vote  
-And that during class its important to take notes  
+And that during class it's important to take notes  
 Also that Iowa has a lot of corn.  
 Which makes me a tad forlorn.  
 Because per year there are over 2 billion bushels, to be precise  
@@ -3741,7 +3742,7 @@ Real mystery for sure.
 For President Bush, when things get tough,  
 One Rice will be a pleaser.  
 To fabricate and proselytize,  
-He calls on Condaleeza!  
+He calls on Condoleezza!  
 
 — Mike
 
@@ -3749,7 +3750,7 @@ He calls on Condaleeza!
 
 Red Rice, Brown Rice, Rice that is white.  
 Short Grain, Long Grain dark or light.  
-Aborio, Basmati in pudding salad or soup  
+Arborio, Basmati in pudding salad or soup  
 Rice is nice at twice the price!  
 It's another great food group.  
 
@@ -3759,14 +3760,14 @@ It's another great food group.
 
 The smells, the music, the holiday cheer.  
 We're all happy to have family here  
-But theres something no Christmas should be without  
-And thats man's best friend- the dog, no doubt.  
+But there's something no Christmas should be without  
+And that's man's best friend — the dog, no doubt.  
 At mormors Freddy, Cosmo, and Franny would play.  
 We'd lose lots of frisbees during that stay.  
 We then moved our Christmas to Karen \+ Marcs  
 Where Jordi \+ Franny shared many barks.  
 Then Jordi decided to chew up a stair  
-Thats why we now don't bring her there.  
+That's why we now don't bring her there.  
 In Santa Barbara we snuggled with Cosmo  
 We'd pet him a bunch, but he always wanted lots mo'.  
 Now we're having lots of fun with Phoebe  
@@ -3840,7 +3841,7 @@ For all my friends and family!
 On a walk through Redwood Park  
 One of us lets out a bark  
 But this time it isn't Phoebers  
-Instead its dad with mushroom fevers  
+Instead it's dad with mushroom fevers  
 “Bolera, bluit and chanterelle”  
 But quiet so no other can tell  
 So many we can all eat thrice  
@@ -3893,7 +3894,7 @@ Is the rice poem (when it’s done)
 And sitting around the table  
 Each of us telling a rhyming fable  
 
-And so we try to get the almond—thats the deal  
+And so we try to get the almond—that's the deal  
 And when someone does—they'll probably squeal  
 
 — Maja
@@ -3902,7 +3903,7 @@ And when someone does—they'll probably squeal
 
 Santa is on a flight this night  
 Santa's reindeer lifts Santa's sleigh  
-After their done they get to play  
+After they're done they get to play  
 When the reindeer are tired of playing they can be laying down in their home  
 The reindeer's bed is foam  
 On Christmas morning we open our presents and there's rice.  
@@ -4090,7 +4091,7 @@ And ate it in the blink of an eye
 ---
 
 Was this year or last  
-The end of the millenium?  
+The end of the millennium?  
 I don't care to agree  
 Or quarrel with any'un  
 What matters is those  
@@ -4100,13 +4101,13 @@ Full of our warm Christmas cheer,
 And though the 'niners will  
 Miss the great Jerry Rice,  
 How often can one celebrate  
-A millenium twice?  
+A millennium twice?  
 
 — Eric
 
 ---
 
-An end of a millenial year both nice and scary  
+An end of a millennial year both nice and scary  
 We're saying goodbye to the Rice that's Jerry,  
 But tonight we say hello again to a friend that's good'n,  
 Tasty, that's Rice that's puddin'.  
@@ -4115,7 +4116,7 @@ Tasty, that's Rice that's puddin'.
 
 ---
 
-Condeleeza Rice  
+Condoleezza Rice  
 She'll be serving policy,  
 I'm serving pudding!  
 
@@ -4212,7 +4213,7 @@ Maybe today'll be the day.
 
 ---
 
-With the new millenium coming,  
+With the new millennium coming,  
 Things are out of whack.  
 Winter seems like Summer  
 With the heat that Summer lacked  
@@ -4233,10 +4234,10 @@ In the bowl of pudding \+ rice!
 
 ---
 
-**A Millenial Night Before Christmas**
+**A Millennial Night Before Christmas**
 *With apologies to Clement Moore.*
 
-'Twas the night before Christmas, when all though the house  
+'Twas the night before Christmas, when all through the house  
 Not a computer was stirring, not even a mouse;  
 The stockings were hung by the modem with care,  
 In hopes that eChristmas soon would be there;  
@@ -4346,7 +4347,7 @@ And so on until we are...
 My herring-fueled muse has run away,  
 And kept his poems for another day,  
 I tried to write a Women's World Cup ode,  
-("With Mia's Hamm \+ Rice or Briana's Rice Scurry)  
+(With Mia's Hamm \+ Rice or Briana's Rice Scurry)  
 But all I'm left with is this,  
 Because you made me hurry!  
 

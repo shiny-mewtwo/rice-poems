@@ -24,6 +24,7 @@ jobs:
       - run: npm install --global npm@11.13.0
       - run: npm ci
       - run: npm run build
+      - run: node --test archive.test.js
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
         if: github.event_name != 'pull_request'
         with:
